@@ -1,0 +1,25 @@
+# fly.toml app configuration file generated for yuru-syncplay on 2025-09-02T19:10:06+09:00
+#
+# See https://fly.io/docs/reference/configuration/ for information about how to use this file.
+#
+
+app = 'yuru-syncplay'
+primary_region = 'hkg'
+
+[build]
+  image = "dnomd343/syncplay"
+
+[services]
+  internal_port = 8999
+  protocol = "tcp"
+  auto_stop_machines = 'stop'
+  auto_start_machines = true
+  min_machines_running = 0
+  [[services.ports]]
+    port = 8999
+
+
+[[vm]]
+  memory = '256mb'
+  cpu_kind = 'shared'
+  cpus = 1
